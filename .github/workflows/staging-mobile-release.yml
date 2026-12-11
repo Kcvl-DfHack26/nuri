@@ -34,7 +34,7 @@ jobs:
           origin=$(jq -er '.build["staging-release"].env.EXPO_PUBLIC_API_URL' apps/mobile/eas.json)
           curl --fail --silent --show-error --retry 3 --max-time 20 "$origin/ready" |
             jq -e '.status == "ready"'
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
       - run: bun install --frozen-lockfile

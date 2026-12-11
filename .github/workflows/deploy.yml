@@ -91,7 +91,7 @@ jobs:
           url=$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format='value(status.url)')
           curl --fail --retry 3 --retry-all-errors "$url/ready"
           bash scripts/check-expo-web.sh "$url"
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         if: vars.EXPO_UPDATE_ENABLED == 'true'
         with:
           node-version-file: .node-version
